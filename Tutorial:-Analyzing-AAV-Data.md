@@ -21,13 +21,27 @@ recalladapters \
     -j <threads> \
     --minSnr=2.0 \
     --disableAdapterCorrection \
-    --subreadset <movie>.subreads.bam \
-    -o <movie>.recalled_subreads.bam
+    --subreadset <movie>.subreadset.xml \
+    -o <movie>.recalled
 ```
 
 For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/1-recall-adapters/) on the exact commands used to generate the recalled BAM files.
 
+## 1.1 Fix the `recalladapters` output
 
+To upload the recalled data to SMRTlink, the `subreadset.xml` file will need to be regenerated (`recalladapters` produces a broken subreadset). We'll use `dataset create` on the recalled subreads file to make an importable subreadset.
+
+```
+module load smrtlink/beta
+dataset create \
+    --type SubreadSet \
+    --generateIndices \
+    --name <movie>.recalled.fixed \
+    <movie>.recalled.fixed.subreadset.xml
+    <movie>.recalled.subreads.bam
+```
+
+The new `<movie>.recalled.fixed.subreadset.xml` should now be importable into SMRTlink for CCS.
 
 ## 2. Re-run CCS after Recall Adapter
 
