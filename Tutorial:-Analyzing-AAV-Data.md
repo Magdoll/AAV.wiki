@@ -3,7 +3,7 @@ Last Updated: 09/22/2021
 
 ## 1. Recall Adapter from CLR Data
 
-|.     |.    |
+| recalladapters  | Recalling adapter from CLR data  |
 | ---  | --- |
 | Required for  |  scAAV |
 | Input  | CLR data (`<movie>.subreads.bam|.bam.pbi` and `<movie>.scraps.bam|.bam.pbi`)  | 
