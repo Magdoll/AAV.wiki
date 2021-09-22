@@ -59,6 +59,13 @@ If you have multiplexed samples, map this per demultiplexed CCS BAM file.
 [pbmm2](https://github.com/PacificBiosciences/pbmm2) is the PacBio wrapper for [minimap2](https://github.com/lh3/minimap2). 
 
 
+If you use `pbmm2`, the command is:
+
+```
+pbmm2 align --preset HiFi \
+   --sort -j <threads> \
+   genome.fasta <movie>.hifi_reads.bam <movie>.sorted_mapped.bam
+```
 
 If you use minimap2, the commands are:
 
