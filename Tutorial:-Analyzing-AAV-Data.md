@@ -38,7 +38,7 @@ For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters]
 | Output  |  Recalled CCS (`<movie>.hifi_reads.bam`) | 
 
 
-After `recalladapters`, CCS must be re-run. 
+After `recalladapters`, [CCS](https://ccs.how/) must be re-run. 
 
 In the example dataset, we show how this is run via SMRTLink [script](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/2-recalled-ccs/) that also does de-multiplexing at the same time. 
 
