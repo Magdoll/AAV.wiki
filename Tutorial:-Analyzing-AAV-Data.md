@@ -42,4 +42,4 @@ After `recalladapters`, CCS must be re-run.
 
 In the example dataset, we show how this is run via SMRTLink [script](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/2-recalled-ccs/) that also does de-multiplexing at the same time. 
 
-It is recommended that you use SMRTLink (or Cromwell workflows) to run CCS (with or without demultiplexing, depending on your sample), since CCS can be time-consuming without proper chunking that can be handled by SMRTLink/Cromwell. See the [SMRTLink Parameter set](https://github.com/Magdoll/images_public/blob/master/AAV_figures/SL_scAAV_recall_CCS_w_demux_SLbeta_133242.png?raw=true) used for this *CCS With Demultiplexing] Run.
+It is recommended that you use SMRTLink (or Cromwell workflows) to run CCS (with or without demultiplexing, depending on your sample), since CCS can be time-consuming without proper chunking that can be handled by SMRTLink/Cromwell. See the [SMRTLink Parameter set](https://github.com/Magdoll/images_public/blob/master/AAV_figures/SL_scAAV_recall_CCS_w_demux_SLbeta_133242.png?raw=true) used for this *CCS With Demultiplexing* Run.
