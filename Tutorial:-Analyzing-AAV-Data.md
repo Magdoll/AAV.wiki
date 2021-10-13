@@ -3,8 +3,7 @@ Last Updated: 09/22/2021
 
 [Example Dataset 1: self-complementary AAV (scAAV), CBA-eGFP](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/)
 
-[Example Dataset 2: single-stranded AAV (ssAAV), pAV-CMV-GFP]
-(https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/)
+[Example Dataset 2: single-stranded AAV (ssAAV), pAV-CMV-GFP](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/)
 
 ## 1. Recall Adapter from CLR Data
 
@@ -94,4 +93,30 @@ minimap2 -ax map-hifi \
    genome.fasta <movie>.hifi_reads.bam | bamtools sort > <movie>.sorted_mapped.bam
 
 bamtools index <movie>.sorted_mapped.bam
+```
+
+
+## 4. Summarizing and Plotting Alignment Results
+
+You can directly clone the [AAV repo]. There is no installation at this point. You can directly execute the scripts.
+
+```
+usage: summarize_AAV_alignment.py [-h] 
+                   [--valid_ref_range VALID_REF_RANGE] 
+                   [-f RANDOM_FRAC] 
+                   [-m MAX_READS] 
+                   bam_filename output_prefix
+
+positional arguments:
+  bam_filename          Aligned BAM file
+  output_prefix         Output prefix
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --valid_ref_range VALID_REF_RANGE
+                        Expected sequencing range, ex: (60,2500). Default: off
+  -f RANDOM_FRAC, --random_frac RANDOM_FRAC
+                        default: off. Random fraction of alignments to subsample.
+  -m MAX_READS, --max_reads MAX_READS
+                        default: off. Maximum number of records to process. Can use in conjunction with --random_frac
 ```
