@@ -140,7 +140,13 @@ python summarize_AAV_alignment.py \
          --valid_ref_range "(0,2500)" -f 0.01 -m 10000
 ```
 
+This generates the files [pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv), [pAV_CMV_GFP_recalled_splithetero.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero.per_read.csv), and [pAV_CMV_GFP_recalled_splithetero.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero.summary.csv).
+
 We can then plot the results:
 
 ```
+Rscript plotAAVreport.R pAV_CMV_GFP_recalled_splithetero
 ```
+
+The results are written to the [pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf here](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf)
+
