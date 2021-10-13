@@ -1,4 +1,4 @@
-Last Updated: 09/22/2021
+Last Updated: 10/13/2021
 
 
 [Example Dataset 1: self-complementary AAV (scAAV), CBA-eGFP](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/)
@@ -128,5 +128,5 @@ python summarize_AAV_alignment.py
       -f 0.01 -m 10000 bc1001.sorted.bam bc1001
 ```
 
-The `-f` indicates we are randomly sampling with a 1% chance (since this is a big file) and the script will top once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
+The `-f` indicates we are randomly sampling with a 1% chance (since this is a big file) and the script will stop once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
 
