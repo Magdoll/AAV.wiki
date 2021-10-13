@@ -130,3 +130,17 @@ python summarize_AAV_alignment.py
 
 The `-f` indicates we are randomly sampling with a 1% chance (since this is a big file) and the script will stop once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
 
+
+For the [ssAAV aligned BAM file](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/), we can specify an expected range of where the reads should be coming from in the reference genome:
+
+```
+python summarize_AAV_alignment.py \
+         pAV_CMV_GFP_recalled_splithetero.mapped.sorted.bam \
+         pAV_CMV_GFP_recalled_splithetero \
+         --valid_ref_range "(0,2500)" -f 0.01 -m 10000
+```
+
+We can then plot the results:
+
+```
+```
