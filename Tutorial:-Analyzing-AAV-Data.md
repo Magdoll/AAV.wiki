@@ -121,14 +121,22 @@ optional arguments:
                         default: off. Maximum number of records to process. Can use in conjunction with --random_frac
 ```
 
-For example, we can run this on the [scAAV-bc1001-sorted BAM file](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.sorted.bam).
+For example, we can run this on the [scAAV bc1001 BAM file](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/demultiplex.bc1001.sorted.bam).
 
 ```
 python summarize_AAV_alignment.py 
-      -f 0.01 -m 10000 bc1001.sorted.bam bc1001
+      -f 0.1 -m 10000 demultiplex.bc1001.sorted.bam bc1001
 ```
 
-The `-f` indicates we are randomly sampling with a 1% chance (since this is a big file) and the script will stop once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
+The `-f` indicates we are randomly sampling with a 10% chance (since this is a big file) and the script will stop once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
+
+We can now plot the summary into a PDF:
+
+```
+Rscript plotAAVreport.R bc1001
+```
+
+which generates the [bc1001_AAV_report.pdf report here](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001_AAV_report.pdf)
 
 
 For the [ssAAV aligned BAM file](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/), we can specify an expected range of where the reads should be coming from in the reference genome:
