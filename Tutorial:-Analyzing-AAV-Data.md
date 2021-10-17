@@ -1,4 +1,4 @@
-Last Updated: 10/13/2021
+Last Updated: 10/17/2021
 
 
 [Example Dataset 1: self-complementary AAV (scAAV), CBA-eGFP](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/)
@@ -98,7 +98,7 @@ bamtools index <movie>.sorted_mapped.bam
 
 ## 4. Summarizing and Plotting Alignment Results
 
-You can directly clone the [AAV repo]. There is no installation at this point. You can directly execute the scripts.
+You can directly clone the [AAV repo](https://github.com/Magdoll/AAV). You will need to make sure you have the Python and R dependencies. Read the [AAV install section](https://github.com/Magdoll/AAV#installation) to see how to get the dependencies.
 
 ```
 usage: summarize_AAV_alignment.py [-h] 
