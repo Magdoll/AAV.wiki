@@ -88,7 +88,7 @@ pbmm2 align --preset HiFi \
 If you use minimap2, the commands are:
 
 ```
-minimap2 -ax map-hifi \
+minimap2 --eqx -ax map-hifi \
    -t <threads> \
    genome.fasta <movie>.hifi_reads.bam | bamtools sort > <movie>.sorted_mapped.bam
 
