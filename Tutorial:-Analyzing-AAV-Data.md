@@ -80,7 +80,7 @@ If you have multiplexed samples, map this per demultiplexed CCS BAM file.
 If you use `pbmm2`, the command is:
 
 ```
-pbmm2 align --preset HiFi \
+pbmm2 align --preset ISOSEQ \
    --sort -j <threads> \
    genome.fasta <movie>.hifi_reads.bam <movie>.sorted_mapped.bam
 ```
@@ -88,12 +88,14 @@ pbmm2 align --preset HiFi \
 If you use minimap2, the commands are:
 
 ```
-minimap2 --eqx -ax map-hifi \
+minimap2 --eqx -ax splice \
    -t <threads> \
    genome.fasta <movie>.hifi_reads.bam | bamtools sort > <movie>.sorted_mapped.bam
 
 bamtools index <movie>.sorted_mapped.bam
 ```
+
+NOTE: we need to use the splicing (`-ax splice` or `--preset ISOSEQ`) mode to better capture large deletion events which show up as `N`s in CIGAR.
 
 
 ## 4. Summarizing and Plotting Alignment Results
