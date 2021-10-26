@@ -1,4 +1,4 @@
-Last Updated: 10/17/2021
+Last Updated: 10/26/2021
 
 
 [Example Dataset 1: self-complementary AAV (scAAV), CBA-eGFP](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/)
@@ -34,7 +34,6 @@ For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters]
 To upload the recalled data to SMRTlink, the `subreadset.xml` file will need to be regenerated (`recalladapters` produces a broken subreadset). We'll use `dataset create` on the recalled subreads file to make an importable subreadset.
 
 ```
-module load smrtlink/beta
 dataset create \
     --type SubreadSet \
     --generateIndices \
