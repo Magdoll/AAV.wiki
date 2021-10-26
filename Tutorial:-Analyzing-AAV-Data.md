@@ -31,7 +31,7 @@ For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters]
 
 ## 1.1 Fix the `recalladapters` output
 
-To upload the recalled data to SMRTlink, the `subreadset.xml` file will need to be regenerated (`recalladapters` produces a broken subreadset). We'll use `dataset create` on the recalled subreads file to make an importable subreadset.
+To upload the recalled data to SMRTlink, the `subreadset.xml` file will need to be regenerated (`recalladapters` produces a broken subreadset). We'll use `dataset create` on the recalled subreads file to make an importable subreadset. `dataset` is available through [pbcoretools](https://github.com/pacificbiosciences/pbcoretools/).
 
 ```
 dataset create \
