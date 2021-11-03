@@ -31,7 +31,7 @@ For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters]
 
 ## 1.1 Fix the `recalladapters` output
 
-To upload the recalled data to SMRTlink, the `subreadset.xml` file will need to be regenerated (`recalladapters` produces a broken subreadset). We'll use `dataset create` on the recalled subreads file to make an importable subreadset. `dataset` is available through [pbcoretools](https://github.com/pacificbiosciences/pbcoretools/).
+To upload the recalled data to SMRTlink, the `subreadset.xml` file will need to be regenerated (`recalladapters` produces a broken subreadset). We'll use `dataset create` on the recalled subreads file to make an importable subreadset. `dataset` is available through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
 ```
 dataset create \
@@ -59,6 +59,7 @@ In the example dataset, we show how this is run via SMRTLink [script](https://do
 
 You can use SMRTLink (or Cromwell workflows) to run CCS (with or without demultiplexing, depending on your sample), since CCS can be time-consuming without proper chunking that can be handled by SMRTLink/Cromwell. See the [SMRTLink Parameter set](https://github.com/Magdoll/images_public/blob/master/AAV_figures/SL_scAAV_recall_CCS_w_demux_SLbeta_133242.png?raw=true) used for this *CCS With Demultiplexing* Run.
 
+For datasets with mixed populations of AAV molecule types (ss and sc), `ccs` should be run using the `--by-strand` option.
 
 
 
