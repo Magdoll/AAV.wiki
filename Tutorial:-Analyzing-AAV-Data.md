@@ -25,7 +25,7 @@ recalladapters \
     -o <movie>.recalled
 ```
 
-For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/1-recall-adapters/) on the exact commands used to generate the recalled BAM files.
+For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/1-recall-adapters/) on the exact commands used to generate the recalled BAM files.
 
 ## 1.1 Fix the `recalladapters` output
 
@@ -53,7 +53,7 @@ The new `<movie>.recalled.fixed.subreadset.xml` should now be importable into SM
 
 After `recalladapters`, [CCS](https://ccs.how/) must be re-run. 
 
-In the example dataset, we show how this is run via SMRTLink [script](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/2-recalled-ccs/) that also does de-multiplexing at the same time. 
+In the example dataset, we show how this is run via SMRTLink [script](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/2-recalled-ccs/) that also does de-multiplexing at the same time. 
 
 You can use SMRTLink (or Cromwell workflows) to run CCS (with or without demultiplexing, depending on your sample), since CCS can be time-consuming without proper chunking that can be handled by SMRTLink/Cromwell. See the [SMRTLink Parameter set](https://github.com/Magdoll/images_public/blob/master/AAV_figures/SL_scAAV_recall_CCS_w_demux_SLbeta_133242.png?raw=true) used for this *CCS With Demultiplexing* Run.
 
@@ -121,14 +121,14 @@ optional arguments:
                         default: off. Maximum number of records to process. Can use in conjunction with --random_frac
 ```
 
-For example, we can run this on the [scAAV bc1001 BAM file](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/demultiplex.bc1001.sorted.bam).
+For example, we can run this on the [scAAV bc1001 BAM file](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/).
 
 ```
 python summarize_AAV_alignment.py 
       -f 0.1 -m 10000 demultiplex.bc1001.sorted.bam bc1001
 ```
 
-The `-f` indicates we are randomly sampling with a 10% chance (since this is a big file) and the script will stop once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
+The `-f` indicates we are randomly sampling with a 10% chance (since this is a big file) and the script will stop once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
 
 We can now plot the summary into a PDF:
 
@@ -136,10 +136,10 @@ We can now plot the summary into a PDF:
 Rscript plotAAVreport.R bc1001
 ```
 
-which generates the [bc1001_AAV_report.pdf report here](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/3-demux-and-mapped/bc1001_AAV_report.pdf)
+which generates the [bc1001_AAV_report.pdf report here](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001_AAV_report.pdf)
 
 
-For the [ssAAV aligned BAM file](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/), we can specify an expected range of where the reads should be coming from in the reference genome:
+For the [ssAAV aligned BAM file](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/), we can specify an expected range of where the reads should be coming from in the reference genome:
 
 ```
 python summarize_AAV_alignment.py \
@@ -148,7 +148,7 @@ python summarize_AAV_alignment.py \
          --valid_ref_range "(0,2500)" -f 0.01 -m 10000
 ```
 
-This generates the files [pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv), [pAV_CMV_GFP_recalled_splithetero.per_read.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero.per_read.csv), and [pAV_CMV_GFP_recalled_splithetero.summary.csv](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero.summary.csv).
+This generates the files [pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv), [pAV_CMV_GFP_recalled_splithetero.per_read.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero.per_read.csv), and [pAV_CMV_GFP_recalled_splithetero.summary.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero.summary.csv).
 
 We can then plot the results:
 
@@ -156,5 +156,5 @@ We can then plot the results:
 Rscript plotAAVreport.R pAV_CMV_GFP_recalled_splithetero
 ```
 
-The results are written to the [pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf here](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/3-mapped/pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf)
+The results are written to the [pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf here](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf)
 
