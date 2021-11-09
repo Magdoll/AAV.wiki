@@ -1,9 +1,7 @@
 Last Updated: 11/03/2021
 
 
-[Example Dataset 1: self-complementary AAV (scAAV), CBA-eGFP](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib2_scAAV_CBA_eGFP/)
-
-[Example Dataset 2: single-stranded AAV (ssAAV), pAV-CMV-GFP](https://downloads.pacbcloud.com/public/dataset/IsoSeq_sandbox/2021_AAV_share/lib3_pAV_CMV_GFP_P2.0/)
+[Example Datasets, scAAV and ssAAV](https://downloads.pacbcloud.com/public/dataset/AAV/)
 
 ## 1. Recall Adapter from CLR Data
 
