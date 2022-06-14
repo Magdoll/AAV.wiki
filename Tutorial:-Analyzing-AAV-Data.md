@@ -7,9 +7,9 @@ Last Updated: 06/14/2022
 
 
 ***
-<a href="#recall">1. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a>
-<a href="#map">2. Mapping reads to AAV Genome</a>
-<a href="#sum">3. Summarizing and Plotting Alignment Results</a>
+<a href="#recall">1. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a><br>
+<a href="#map">2. Mapping reads to AAV Genome</a><br>
+<a href="#sum">3. Summarizing and Plotting Alignment Results</a><br>
 
 ***
 
