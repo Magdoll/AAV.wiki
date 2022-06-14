@@ -1,9 +1,21 @@
-Last Updated: 5/19/2022
+Last Updated: 06/14/2022
 
 
 [Example Datasets, scAAV and ssAAV](https://downloads.pacbcloud.com/public/dataset/AAV/)
 
-## 1. Recall Adapter from CLR Data
+*NOTE: if you are using SMRTLink v11 and later, please use the "AAV" mode in Run Design which will run recalladapter --> CCS with heteroduplex detection on the instrument, which will save you tons of computing time!*
+
+
+***
+<a href="#recall">1. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a>
+<a href="#map">2. Mapping reads to AAV Genome</a>
+<a href="#sum">3. Summarizing and Plotting Alignment Results</a>
+
+***
+
+<a name="recall"/>
+
+## 1. Recall Adapter and CCS re-run if using CLR (subread) data
 
 | recalladapters  | Recalling adapter from CLR data  |
 | ---  | --- |
@@ -44,7 +56,7 @@ dataset create \
 
 The new `<movie>.recalled.fixed.subreadset.xml` should now be importable into SMRTlink for CCS.
 
-## 2. Re-run CCS after Recall Adapter
+## 1.2 Re-run CCS after Recall Adapter
 
 | ccs  | Re-run CCS after recalladapters (recommend v6.2.0+)  |
 | ---  | --- |
@@ -62,8 +74,9 @@ You can use SMRTLink (or Cromwell workflows) to run CCS (with or without demulti
 For datasets with mixed populations of AAV molecule types (ss and sc), `ccs` should be run using the `--by-strand` option.
 
 
+<a name="map"/>
 
-## 3. Mapping CCS/HiFi Reads to AAV Genome
+## 2. Mapping reads to AAV Genome
 
 | pbmm2/minimap2  | Map CCS to Genome  |
 | ---  | --- |
@@ -98,7 +111,9 @@ bamtools index <movie>.sorted_mapped.bam
 NOTE: we need to use the splicing (`-ax splice` or `--preset ISOSEQ`) mode to better capture large deletion events which show up as `N`s in CIGAR.
 
 
-## 4. Summarizing and Plotting Alignment Results
+<a name="sum"/>
+
+## 3. Summarizing and Plotting Alignment Results
 
 You can directly clone the [AAV repo](https://github.com/Magdoll/AAV). You will need to make sure you have the Python and R dependencies. Read the [AAV install section](https://github.com/Magdoll/AAV#installation) to see how to get the dependencies.
 
