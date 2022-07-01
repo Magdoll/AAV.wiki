@@ -42,7 +42,7 @@ recalladapters \
 
 For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/1-recall-adapters/) on the exact commands used to generate the recalled BAM files.
 
-## 1.1 Fix the `recalladapters` output
+## 0.1 Fix the `recalladapters` output
 
 To upload the recalled data to SMRTlink, the `subreadset.xml` file will need to be regenerated (`recalladapters` produces a broken subreadset). We'll use `dataset create` on the recalled subreads file to make an importable subreadset. `dataset` is available through [pbbioconda](https://github.com/PacificBiosciences/pbbioconda).
 
@@ -57,7 +57,7 @@ dataset create \
 
 The new `<movie>.recalled.fixed.subreadset.xml` should now be importable into SMRTlink for CCS.
 
-## 1.2 Re-run CCS after Recall Adapter
+## 0.2 Re-run CCS after Recall Adapter
 
 | ccs  | Re-run CCS after recalladapters (recommend v6.2.0+)  |
 | ---  | --- |
@@ -76,6 +76,7 @@ For datasets with mixed populations of AAV molecule types (ss and sc), `ccs` sho
 
 
 <a name="prep"/>
+
 ## 1. Preparing the genome and annotation file
 
 
