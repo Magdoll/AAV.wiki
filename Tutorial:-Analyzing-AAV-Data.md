@@ -1,4 +1,4 @@
-Last Updated: 06/14/2022
+Last Updated: 06/30/2022
 
 
 [Example Datasets, scAAV and ssAAV](https://downloads.pacbcloud.com/public/dataset/AAV/)
@@ -7,7 +7,8 @@ Last Updated: 06/14/2022
 
 
 ***
-<a href="#recall">1. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a><br>
+<a href="#recall">(optional) 0. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a><br>
+<a href="#prep">1. Preparing the genome and annotation file</a><br>
 <a href="#map">2. Mapping reads to AAV Genome</a><br>
 <a href="#sum">3. Summarizing and Plotting Alignment Results</a><br>
 
@@ -15,7 +16,7 @@ Last Updated: 06/14/2022
 
 <a name="recall"/>
 
-## 1. Recall Adapter and CCS re-run if using CLR (subread) data
+## 0. Recall Adapter and CCS re-run if using CLR (subread) data
 
 | recalladapters  | Recalling adapter from CLR data  |
 | ---  | --- |
@@ -74,15 +75,45 @@ You can use SMRTLink (or Cromwell workflows) to run CCS (with or without demulti
 For datasets with mixed populations of AAV molecule types (ss and sc), `ccs` should be run using the `--by-strand` option.
 
 
+<a name="prep"/>
+## 1. Preparing the genome and annotation file
+
+
+The following fasta files (if available) should be combined into a single "genome" fasta file:
+* (required) vector (including the AAV vector + plasmid backbone as a single sequence)
+* helper plasmid
+* repcap plasmid
+* host genome (ex: hg38)
+
+
+Create a `annotation.txt` file according to the following format:
+```
+NAME=<sequence id>;TYPE={vector|helper|repcap|host|lambda};REGION=<start>-<end>;
+```
+
+Only the `vector` annotation is required and must be marked with `REGION=` (the position from ITR to ITR) as well. All other types are optional. 
+
+
+For example:
+```
+NAME=myAAV_plasmid;TYPE=vector;REGION=100-2000;
+NAME=hg38;TYPE=host;
+NAME=myRepCap_plasmid;TYPE=repcap;REGION=500-1500;
+NAME=myHelper_plasmid;TYPE=repcap;
+```
+
+
+
+
 <a name="map"/>
 
 ## 2. Mapping reads to AAV Genome
 
-| pbmm2/minimap2  | Map CCS to Genome  |
+| minimap2  | Map CCS to Genome  |
 | ---  | --- |
 | Required for  |  all AAV samples |
-| Input  | CCS (`<movie>.hifi_reads.bam`)  | 
-| Output  |  Mapped, sorted CCS BAM file (`<movie>.sorted_mapped.bam`) | 
+| Input  | CCS (`<movie>.hifi_reads.fasta`)  | 
+| Output  |  Mapped, sorted CCS SAM/BAM file (`<movie>.sorted_mapped.sam|bam`) | 
 
 
 If you have multiplexed samples, map this per demultiplexed CCS BAM file. 
@@ -90,20 +121,13 @@ If you have multiplexed samples, map this per demultiplexed CCS BAM file.
 [pbmm2](https://github.com/PacificBiosciences/pbmm2) is the PacBio wrapper for [minimap2](https://github.com/lh3/minimap2). 
 
 
-If you use `pbmm2`, the command is:
-
-```
-pbmm2 align --preset ISOSEQ \
-   --sort -j <threads> \
-   genome.fasta <movie>.hifi_reads.bam <movie>.sorted_mapped.bam
-```
 
 If you use minimap2, the commands are:
 
 ```
-minimap2 --eqx -ax splice \
+minimap2 --eqx -ax splice --secondary=no \
    -t <threads> \
-   genome.fasta <movie>.hifi_reads.bam | bamtools sort > <movie>.sorted_mapped.bam
+   genome.fasta <movie>.hifi_reads.fasta | bamtools sort > <movie>.sorted_mapped.bam
 
 bamtools index <movie>.sorted_mapped.bam
 ```
