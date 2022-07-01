@@ -102,7 +102,7 @@ For example:
 NAME=myAAV_plasmid;TYPE=vector;REGION=100-2000;
 NAME=hg38;TYPE=host;
 NAME=myRepCap_plasmid;TYPE=repcap;REGION=500-1500;
-NAME=myHelper_plasmid;TYPE=repcap;
+NAME=myHelper_plasmid;TYPE=helper;
 ```
 
 
