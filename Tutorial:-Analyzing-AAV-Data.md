@@ -123,16 +123,15 @@ If you have multiplexed samples, map this per demultiplexed CCS BAM file.
 
 [pbmm2](https://github.com/PacificBiosciences/pbmm2) is the PacBio wrapper for [minimap2](https://github.com/lh3/minimap2). 
 
-
-
-If you use minimap2, the commands are:
+To map the HiFi/CCS sequences to the genome, run the following:
 
 ```
 minimap2 --eqx -ax splice --secondary=no \
    -t <threads> \
-   genome.fasta <movie>.hifi_reads.fasta | bamtools sort > <movie>.sorted_mapped.bam
+   genome.fasta <movie>.hifi_reads.fasta > mapped.sam
 
-bamtools index <movie>.sorted_mapped.bam
+samtools sort -n -O SAM mapped.sam > mapped.sort_by_read.sam
+
 ```
 
 NOTE: we need to use the splicing (`-ax splice` or `--preset ISOSEQ`) mode to better capture large deletion events which show up as `N`s in CIGAR.
@@ -168,11 +167,11 @@ optional arguments:
 For example, we can run this on the [scAAV bc1001 BAM file](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/).
 
 ```
-python summarize_AAV_alignment.py 
-      -f 0.1 -m 10000 demultiplex.bc1001.sorted.bam bc1001
+python summarize_AAV_alignment.py \
+         mapped.sort_by_read.sam annotation.txt \
+         myAAV 
 ```
 
-The `-f` indicates we are randomly sampling with a 10% chance (since this is a big file) and the script will stop once it has processed 10,000 reads (`-m`). The output files are [bc1001.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001.nonmatch_stat.csv), [bc1001.per_read.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001.per_read.csv), and [bc1001.summary.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001.summary.csv), respectively.
 
 We can now plot the summary into a PDF:
 
