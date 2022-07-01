@@ -121,8 +121,6 @@ NAME=myHelper_plasmid;TYPE=helper;
 
 If you have multiplexed samples, map this per demultiplexed CCS BAM file. 
 
-[pbmm2](https://github.com/PacificBiosciences/pbmm2) is the PacBio wrapper for [minimap2](https://github.com/lh3/minimap2). 
-
 To map the HiFi/CCS sequences to the genome, run the following:
 
 ```
@@ -176,7 +174,7 @@ python summarize_AAV_alignment.py \
 We can now plot the summary into a PDF:
 
 ```
-Rscript plotAAVreport.R bc1001
+Rscript plotAAVreport.R myAAV
 ```
 
 which generates the [bc1001_AAV_report.pdf report here](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001_AAV_report.pdf)
