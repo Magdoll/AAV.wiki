@@ -7,7 +7,8 @@ Last Updated: 07/20/2022
 
 
 ***
-<a href="#recall">(optional) 0. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a><br>
+<a href="#recall">(optional) 0A. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a><br>
+<a href="#demux">(optional) 0B. Demultiplexing samples</a><br>
 <a href="#prep">1. Preparing the genome and annotation file</a><br>
 <a href="#map">2. Mapping reads to AAV Genome</a><br>
 <a href="#sum">3. Summarizing and Plotting Alignment Results</a><br>
@@ -16,7 +17,7 @@ Last Updated: 07/20/2022
 
 <a name="recall"/>
 
-## 0. Recall Adapter and CCS re-run if using CLR (subread) data
+## 0A. Recall Adapter and CCS re-run if using CLR (subread) data
 
 | recalladapters  | Recalling adapter from CLR data  |
 | ---  | --- |
@@ -73,6 +74,25 @@ In the example dataset, we show how this is run via SMRTLink [script](https://do
 You can use SMRTLink (or Cromwell workflows) to run CCS (with or without demultiplexing, depending on your sample), since CCS can be time-consuming without proper chunking that can be handled by SMRTLink/Cromwell. See the [SMRTLink Parameter set](https://github.com/Magdoll/images_public/blob/master/AAV_figures/SL_scAAV_recall_CCS_w_demux_SLbeta_133242.png?raw=true) used for this *CCS With Demultiplexing* Run.
 
 For datasets with mixed populations of AAV molecule types (ss and sc), `ccs` should be run using the `--by-strand` option.
+
+<a name="demux"/>
+
+## 0B. (optional) Demultiplexing samples
+
+If your sample is multiplexed, use SMRTLink Demultiplexing or CCS With Demultiplexing as a GUI option to demultiplex samples.
+
+If using command line, use the [lima](https://github.com/pacificbiosciences/barcoding) tool.
+
+An example is below:
+
+```
+lima -s --peek-guess --split-named \
+        hifi_reads.bam \
+        barcodes.fasta \
+        demux.bam
+```
+
+All the remaining analyses are shown as performed for a single (demultiplexed) sample.
 
 
 <a name="prep"/>
