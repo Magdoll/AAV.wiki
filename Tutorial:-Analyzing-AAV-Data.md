@@ -164,6 +164,7 @@ For example:
 python summarize_AAV_alignment.py \
          mapped.sort_by_read.sam annotation.txt \
          myAAV 
+         --cpus 12
 ```
 
 
