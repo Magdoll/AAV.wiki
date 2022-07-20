@@ -158,7 +158,7 @@ optional arguments:
 
 ```
 
-For example, we can run this on the [scAAV bc1001 BAM file](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/).
+For example:
 
 ```
 python summarize_AAV_alignment.py \
