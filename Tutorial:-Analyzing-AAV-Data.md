@@ -124,16 +124,13 @@ If you have multiplexed samples, map this per demultiplexed CCS BAM file.
 To map the HiFi/CCS sequences to the genome, run the following:
 
 ```
-minimap2 --eqx -ax splice --secondary=no \
+minimap2 --eqx -a --secondary=no \
    -t <threads> \
    genome.fasta <movie>.hifi_reads.fasta > mapped.sam
 
 samtools sort -n -O SAM mapped.sam > mapped.sort_by_read.sam
 
 ```
-
-NOTE: we need to use the splicing (`-ax splice` or `--preset ISOSEQ`) mode to better capture large deletion events which show up as `N`s in CIGAR.
-
 
 <a name="sum"/>
 
@@ -142,24 +139,23 @@ NOTE: we need to use the splicing (`-ax splice` or `--preset ISOSEQ`) mode to be
 You can directly clone the [AAV repo](https://github.com/Magdoll/AAV). You will need to make sure you have the Python and R dependencies. Read the [AAV install section](https://github.com/Magdoll/AAV#installation) to see how to get the dependencies.
 
 ```
-usage: summarize_AAV_alignment.py [-h] 
-                   [--valid_ref_range VALID_REF_RANGE] 
-                   [-f RANDOM_FRAC] 
-                   [-m MAX_READS] 
-                   bam_filename output_prefix
+usage: summarize_AAV_alignment.py [-h] [--max_allowed_missing_flanking MAX_ALLOWED_MISSING_FLANKING] [--cpus CPUS]
+                                  [--debug]
+                                  sam_filename annotation_txt output_prefix
 
 positional arguments:
-  bam_filename          Aligned BAM file
+  sam_filename          Sorted by read name SAM file
+  annotation_txt        Annotation file
   output_prefix         Output prefix
 
 optional arguments:
   -h, --help            show this help message and exit
-  --valid_ref_range VALID_REF_RANGE
-                        Expected sequencing range, ex: (60,2500). Default: off
-  -f RANDOM_FRAC, --random_frac RANDOM_FRAC
-                        default: off. Random fraction of alignments to subsample.
-  -m MAX_READS, --max_reads MAX_READS
-                        default: off. Maximum number of records to process. Can use in conjunction with --random_frac
+  --max_allowed_missing_flanking MAX_ALLOWED_MISSING_FLANKING
+                        Maximum allowed missing flanking bp to be still considered 'full'
+                        (default: 100)
+  --cpus CPUS           Number of CPUs (default: 1)
+  --debug
+
 ```
 
 For example, we can run this on the [scAAV bc1001 BAM file](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/).
@@ -174,28 +170,7 @@ python summarize_AAV_alignment.py \
 We can now plot the summary into a PDF:
 
 ```
-Rscript plotAAVreport.R myAAV
+Rscript plotAAVreport.R myAAV annotation.txt
 ```
 
-which generates the [bc1001_AAV_report.pdf report here](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/3-demux-and-mapped/bc1001_AAV_report.pdf)
-
-
-For the [ssAAV aligned BAM file](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/), we can specify an expected range of where the reads should be coming from in the reference genome:
-
-```
-python summarize_AAV_alignment.py \
-         pAV_CMV_GFP_recalled_splithetero.mapped.sorted.bam \
-         pAV_CMV_GFP_recalled_splithetero \
-         --valid_ref_range "(0,2500)" -f 0.01 -m 10000
-```
-
-This generates the files [pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero.nonmatch_stat.csv), [pAV_CMV_GFP_recalled_splithetero.per_read.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero.per_read.csv), and [pAV_CMV_GFP_recalled_splithetero.summary.csv](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero.summary.csv).
-
-We can then plot the results:
-
-```
-Rscript plotAAVreport.R pAV_CMV_GFP_recalled_splithetero
-```
-
-The results are written to the [pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf here](https://downloads.pacbcloud.com/public/dataset/AAV/2021-pAV-CMF-GFP/3-mapped/pAV_CMV_GFP_recalled_splithetero_AAV_report.pdf)
 
