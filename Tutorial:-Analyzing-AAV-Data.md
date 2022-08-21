@@ -120,9 +120,11 @@ Only the `vector` annotation is required and must be marked with `REGION=` (the 
 For example:
 ```
 NAME=myAAV_plasmid;TYPE=vector;REGION=100-2000;
-NAME=hg38;TYPE=host;
 NAME=myRepCap_plasmid;TYPE=repcap;REGION=500-1500;
 NAME=myHelper_plasmid;TYPE=helper;
+NAME=chr1;TYPE=host;
+NAME=chr2;TYPE=host;
+NAME=chr3;TYPE=host;
 ```
 
 **IMPORTANT!!!** you must have exactly the same number of *chromosomes* in the reference fasta file as annotations file. This is especially common if you are including human genome (hg38) which has a lot of alternative chromosomes. It is recommended that you use a version of hg38 that only lists the major chromosomes.
