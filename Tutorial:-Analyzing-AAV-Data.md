@@ -1,4 +1,4 @@
-Last Updated: 07/20/2022
+Last Updated: 08/21/2022
 
 
 [Example Datasets, scAAV and ssAAV](https://downloads.pacbcloud.com/public/dataset/AAV/)
@@ -125,6 +125,7 @@ NAME=myRepCap_plasmid;TYPE=repcap;REGION=500-1500;
 NAME=myHelper_plasmid;TYPE=helper;
 ```
 
+**IMPORTANT!!!** you must have exactly the same number of *chromosomes* in the reference fasta file as annotations file. This is especially common if you are including human genome (hg38) which has a lot of alternative chromosomes. It is recommended that you use a version of hg38 that only lists the major chromosomes.
 
 
 
