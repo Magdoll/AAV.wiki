@@ -22,7 +22,7 @@ Last Updated: 08/21/2022
 | recalladapters  | Recalling adapter from CLR data  |
 | ---  | --- |
 | Required for  |  scAAV (or if there's a mixture of scAAV with ssAAV) |
-| Input  | CLR data (`<movie>.subreads.bam,.bam.pbi` and `<movie>.scraps.bam,.bam.pbi`)  | 
+| Input  | CLR data (`<movie>.subreads.bam,.bam.pbi` and `<movie>.scraps.bam,.bam.pbi` and `<movie>.subreadset.xml`)  | 
 | Output  |  Recalled Subreads (`<movie>.recall_subreads.bam`) | 
 
 
