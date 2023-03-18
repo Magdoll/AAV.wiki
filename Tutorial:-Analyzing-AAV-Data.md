@@ -204,4 +204,15 @@ Rscript plotAAVreport.R myAAV annotation.txt
 
 ## 4. AAV Classification
 
+In the [AAV bioinformatics webinar I did](https://programs.pacificbiosciences.com/l/1652/2022-10-06/43qrzy) I had laid out the basic classification system (note: some names have changed since then).
+
+Reads are assigned a main *type* and a minor *subtype* based on the alignment of the read to the genomes provided. The "genomes" here is a loose definition of the AAV vector genome (containing the ITR target region and backbone), optional plasmids, helper rep/cap, host (hg38), etc.
+
+A read is "ssAAV" if it only has a primary alignment (no supplementary alignment) to the vector genome, which can contain both the ITR target region and backbone. It is further categorized as full (ITR to ITR), partials, etc.
+
 ![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_ssAAV.png?raw=true)
+
+A read is a "scAAV" if it has both a primary and supplementary alignment to the vector genome. Subtype classification follows the ssAAV example.
+
+![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_scAAV.png?raw=true)
+
