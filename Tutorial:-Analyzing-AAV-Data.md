@@ -216,3 +216,12 @@ A read is a "scAAV" if it has both a primary and supplementary alignment to the 
 
 ![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_scAAV.png?raw=true)
 
+Note that even though scAAV distinguishes one ITR as the wildtype (wtITR) and the other as the mutated ITR (mITR), we will still refer them as leftITR vs rightITR (so using "left-partial" which in this case would be equivalent to saying "mITR-partial" since the mITR is the left ITR based on the genomic coordinates given here).
+
+In the output BAM files, type is the `AT` tag and subtype is the `AS` tag. The `AZ` tag appends `AT-AS`.
+
+| Type     | Subtype         | Definition  |
+| ------------- |:-------------:| -----:|
+| ssAAV    | full | Read maps from left ITR to right ITR in a single alignment. Does not contain non-target vector sequences (e.g. backbone).|
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
