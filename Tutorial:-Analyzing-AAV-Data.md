@@ -14,7 +14,7 @@ Last Updated: 03/17/2023
 <a href="#prep">1. Preparing the genome and annotation file</a><br>
 <a href="#map">2. Mapping reads to AAV Genome</a><br>
 <a href="#sum">3. Summarizing and Plotting Alignment Results</a><br>
-<a href="#def">4. AAV Classification</a><br>
+<a href="#def">4. AAV Classification: ssAAV vs scAAV, full vs partials vs backbone, and more</a><br>
 
 ***
 
@@ -201,6 +201,7 @@ Rscript plotAAVreport.R myAAV annotation.txt
 ```
 
 <a name="def"/>
+
 ## 4. AAV Classification
 
 ![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_ssAAV.png?raw=true)
