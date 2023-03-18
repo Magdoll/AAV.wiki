@@ -227,4 +227,16 @@ In the output BAM files, type is the `AT` tag and subtype is the `AS` tag. The `
 | ssAAV | right-partial | Read consists of a fragment of the vector originating from the dowstream (right ITR) of the vector while not covering the left ITR. Read is present only in either (+) or (-) polarity. |
 | ssAAV   | partial | Read consists of a fragment of the vector originating from within the ITR sequences. Read is present only in either (+) or (-) polarity. |
 | ssAAV | vector+backbone | Read consists of a fragment including the vector as well as plasmid backbone sequence. Read is present only in either (+) or (-) polarity. |
-| ssAAV | backbone | Read consists of a fragment originating solely from the plasmid backbone sequence. Read is present only in either (+) or (-) polarity. |
+| ssAAV | backbone | Read consists of a fragment originating solely from the plasmid backbone sequence. Read is present in both (+) or (-) polarity. |
+| scAAV    | full | Read consists of a DNA sequence which includes the entire ITR-to-ITR target vector sequence. Read is present in both (+) and (-) polarities. |
+| scAAV   | left-partial | Read consists of a fragment of the vector originating from the upstream (left ITR) of the vector while not covering the right ITR. Read is present in both (+) and (-) polarities. |
+| scAAV | right-partial | Read consists of a fragment of the vector originating from the dowstream (right ITR) of the vector while not covering the left ITR. Read is present in both (+) and (-) polarities. |
+| scAAV   | partial | Read consists of a fragment of the vector originating from within the ITR sequences. Read is present in both (+) and (-) polarities. |
+| scAAV | vector+backbone | Read consists of a fragment including the vector as well as plasmid backbone sequence. Read is present in both (+) and (-) polarities. |
+| scAAV | backbone | Read consists of a fragment originating solely from the plasmid backbone sequence. Read is present in both (+) and (-) polarities.|
+| host | NA | Read originates from the host genome that is given (e.g. hg38) |
+| helper | NA | Read originates from the helper plasmid |
+| repcap | NA | Read originates from the repcap plasmid |
+| unknown | NA | ????? |
+| chimeric | NA | Read consists of fragments that map to one or more "genomes" (e.g. vector and host; helper and repcap) |
+
