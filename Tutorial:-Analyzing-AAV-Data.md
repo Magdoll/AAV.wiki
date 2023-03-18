@@ -3,7 +3,10 @@ Last Updated: 03/17/2023
 
 [Example Datasets, scAAV and ssAAV](https://downloads.pacbcloud.com/public/dataset/AAV/)
 
-*NOTE: if you are using SMRTLink v11 and later, please use the "AAV" mode in Run Design which will run recalladapter --> CCS with heteroduplex detection on the instrument, which will save you tons of computing time!*
+*NOTE 1: if you are using SMRTLink v11 and later, please use the "AAV" mode in Run Design which will run recalladapter --> CCS with heteroduplex detection on the instrument, which will save you tons of computing time!*
+
+*NOTE 2*: If you want to understand more how the AAV bfx + report in this GitHub works, check out the [AAV bioinformatics webinar I did](https://programs.pacificbiosciences.com/l/1652/2022-10-06/43qrzy)!
+
 
 
 ***
