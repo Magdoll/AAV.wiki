@@ -5,9 +5,8 @@ Last Updated: 03/17/2023
 
 *NOTE 1: if you are using SMRTLink v11 and later, please use the "AAV" mode in Run Design which will run recalladapter --> CCS with heteroduplex detection on the instrument, which will save you tons of computing time!*
 
-*NOTE 2*: If you want to understand more how the AAV bfx + report in this GitHub works, check out the [AAV bioinformatics webinar I did](https://programs.pacificbiosciences.com/l/1652/2022-10-06/43qrzy)!
+*NOTE 2*: If you want to understand more how the AAV bfx + report in this GitHub works, check out the [AAV bioinformatics webinar I did](https://programs.pacificbiosciences.com/l/1652/2022-10-06/43qrzy)! Note however the nomenclature has slightly changed and is described in the section <a href="#def">AAV classification</a>.
 
-![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_ssAAV.png?raw=true)
 
 ***
 <a href="#recall">(optional) 0A. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a><br>
@@ -15,6 +14,7 @@ Last Updated: 03/17/2023
 <a href="#prep">1. Preparing the genome and annotation file</a><br>
 <a href="#map">2. Mapping reads to AAV Genome</a><br>
 <a href="#sum">3. Summarizing and Plotting Alignment Results</a><br>
+<a href=#def">4. AAV Classification</a><br>
 
 ***
 
@@ -200,4 +200,7 @@ We can now plot the summary into a PDF:
 Rscript plotAAVreport.R myAAV annotation.txt
 ```
 
+<a name="def"/>
+## 4. AAV Classification
 
+![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_ssAAV.png?raw=true)
