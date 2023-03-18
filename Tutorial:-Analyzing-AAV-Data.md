@@ -221,7 +221,7 @@ Note that even though scAAV distinguishes one ITR as the wildtype (wtITR) and th
 In the output BAM files, type is the `AT` tag and subtype is the `AS` tag. The `AZ` tag appends `AT-AS`.
 
 | Type     | Subtype         | Definition  |
-| ------------- |:-------------:| -----:|
-| ssAAV    | full | Read maps from left ITR to right ITR in a single alignment. Does not contain non-target vector sequences (e.g. backbone).|
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| ------------- |:-------------:| :-----|
+| ssAAV    | full | Read consists of a DNA sequence which includes the entire ITR-to-ITR target vector sequence. Read is present only in either (+) or (-) polarity. |
+| ssAAV   | left-partial | Read consists of a fragment of the vector originating from the downstream (left ITR) of the vector while not covering the right ITR. Read is present only in either (+) or (-) polarity. |
+| ssAAV | right-partial | Read consists of a fragment of the vector originating from the upstream (right ITR) of the vector while not covering the left ITR. Read is present only in either (+) or (-) polarity. |
