@@ -234,9 +234,9 @@ In the output BAM files, type is the `AT` tag and subtype is the `AS` tag. The `
 | scAAV   | partial | Read consists of a fragment of the vector originating from within the ITR sequences. Read is present in both (+) and (-) polarities. |
 | scAAV | vector+backbone | Read consists of a fragment including the vector as well as plasmid backbone sequence. Read is present in both (+) and (-) polarities. |
 | scAAV | backbone | Read consists of a fragment originating solely from the plasmid backbone sequence. Read is present in both (+) and (-) polarities.|
+| unknown | NA | Read consists of a fragment mapping to vector but with unexpected polarities (e.g. +,-,- or +,+,+) and cannot be well-defined at the moment |
 | host | NA | Read originates from the host genome that is given (e.g. hg38) |
 | helper | NA | Read originates from the helper plasmid |
 | repcap | NA | Read originates from the repcap plasmid |
-| unknown | NA | ????? |
 | chimeric | NA | Read consists of fragments that map to one or more "genomes" (e.g. vector and host; helper and repcap) |
 
