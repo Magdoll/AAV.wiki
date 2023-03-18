@@ -7,7 +7,7 @@ Last Updated: 03/17/2023
 
 *NOTE 2*: If you want to understand more how the AAV bfx + report in this GitHub works, check out the [AAV bioinformatics webinar I did](https://programs.pacificbiosciences.com/l/1652/2022-10-06/43qrzy)!
 
-
+![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_ssAAV.png?raw=true)
 
 ***
 <a href="#recall">(optional) 0A. Recall + CCS from CLR (subread) data, if using SMRTLink prior to v11</a><br>
