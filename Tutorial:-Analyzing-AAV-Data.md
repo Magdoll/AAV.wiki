@@ -14,7 +14,7 @@ Last Updated: 03/17/2023
 <a href="#prep">1. Preparing the genome and annotation file</a><br>
 <a href="#map">2. Mapping reads to AAV Genome</a><br>
 <a href="#sum">3. Summarizing and Plotting Alignment Results</a><br>
-<a href=#def">4. AAV Classification</a><br>
+<a href="#def">4. AAV Classification</a><br>
 
 ***
 
