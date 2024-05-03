@@ -1,4 +1,8 @@
-Last Updated: 03/17/2023
+Last Updated: 05/03/2024
+
+**NOTE: this repo is being deprecated. Please go to FormBio's laava for the latest maintained [open source code](https://github.com/formbio/laava/) and [wiki](https://github.com/formbio/laava/wiki). Thanks!**
+
+**Portions of this wiki are still being kept here for historical purpose, however they could be deleted at any time**
 
 
 [Example Datasets, scAAV and ssAAV](https://downloads.pacbcloud.com/public/dataset/AAV/)
@@ -204,39 +208,4 @@ Rscript plotAAVreport.R myAAV annotation.txt
 
 ## 4. AAV Classification
 
-In the [AAV bioinformatics webinar I did](https://programs.pacificbiosciences.com/l/1652/2022-10-06/43qrzy) I had laid out the basic classification system (note: some names have changed since then).
-
-Reads are assigned a main *type* and a minor *subtype* based on the alignment of the read to the genomes provided. The "genomes" here is a loose definition of the AAV vector genome (containing the ITR target region and backbone), optional plasmids, helper rep/cap, host (hg38), etc.
-
-A read is "ssAAV" if it only has a primary alignment (no supplementary alignment) to the vector genome, which can contain both the ITR target region and backbone. It is further categorized as full (ITR to ITR), partials, etc.
-
-![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_ssAAV.png?raw=true)
-
-A read is a "scAAV" if it has both a primary and supplementary alignment to the vector genome. Subtype classification follows the ssAAV example.
-
-![](https://github.com/Magdoll/images_public/blob/master/AAV_figures/class_def_scAAV.png?raw=true)
-
-Note that even though scAAV distinguishes one ITR as the wildtype (wtITR) and the other as the mutated ITR (mITR), we will still refer them as leftITR vs rightITR (so using "left-partial" which in this case would be equivalent to saying "mITR-partial" since the mITR is the left ITR based on the genomic coordinates given here).
-
-In the output BAM files, type is the `AT` tag and subtype is the `AS` tag. The `AZ` tag appends `AT-AS`.
-
-| Type     | Subtype         | Definition  |
-| ------------- |:-------------:| :-----|
-| ssAAV    | full | Read consists of a DNA sequence which includes the entire ITR-to-ITR target vector sequence. Read is present only in either (+) or (-) polarity. |
-| ssAAV   | left-partial | Read consists of a fragment of the vector originating from the upstream (left ITR) of the vector while not covering the right ITR. Read is present only in either (+) or (-) polarity. |
-| ssAAV | right-partial | Read consists of a fragment of the vector originating from the dowstream (right ITR) of the vector while not covering the left ITR. Read is present only in either (+) or (-) polarity. |
-| ssAAV   | partial | Read consists of a fragment of the vector originating from within the ITR sequences. Read is present only in either (+) or (-) polarity. |
-| ssAAV | vector+backbone | Read consists of a fragment including the vector as well as plasmid backbone sequence. Read is present only in either (+) or (-) polarity. |
-| ssAAV | backbone | Read consists of a fragment originating solely from the plasmid backbone sequence. Read is present in both (+) or (-) polarity. |
-| scAAV    | full | Read consists of a DNA sequence which includes the entire ITR-to-ITR target vector sequence. Read is present in both (+) and (-) polarities. |
-| scAAV   | left-partial | Read consists of a fragment of the vector originating from the upstream (left ITR) of the vector while not covering the right ITR. Read is present in both (+) and (-) polarities. |
-| scAAV | right-partial | Read consists of a fragment of the vector originating from the dowstream (right ITR) of the vector while not covering the left ITR. Read is present in both (+) and (-) polarities. |
-| scAAV   | partial | Read consists of a fragment of the vector originating from within the ITR sequences. Read is present in both (+) and (-) polarities. |
-| scAAV | vector+backbone | Read consists of a fragment including the vector as well as plasmid backbone sequence. Read is present in both (+) and (-) polarities. |
-| scAAV | backbone | Read consists of a fragment originating solely from the plasmid backbone sequence. Read is present in both (+) and (-) polarities.|
-| unknown | NA | Read consists of a fragment mapping to vector but with unexpected polarities (e.g. +,-,- or +,+,+) and cannot be well-defined at the moment |
-| host | NA | Read originates from the host genome that is given (e.g. hg38) |
-| helper | NA | Read originates from the helper plasmid |
-| repcap | NA | Read originates from the repcap plasmid |
-| chimeric | NA | Read consists of fragments that map to one or more "genomes" (e.g. vector and host; helper and repcap) |
-
+Refer to [laava's wiki](https://github.com/formbio/laava/wiki) for the latest definitions.
