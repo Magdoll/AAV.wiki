@@ -1,4 +1,4 @@
-Last Updated: 05/03/2024
+Last Updated: 11/10/2024
 
 **NOTE: this repo is being deprecated. Please go to FormBio's laava for the latest maintained [open source code](https://github.com/formbio/laava/) and [wiki](https://github.com/formbio/laava/wiki). Thanks!**
 
@@ -49,6 +49,14 @@ recalladapters \
 ```
 
 For the example scAAV dataset, see the `run.sh` file in [step 1-recall adapters](https://downloads.pacbcloud.com/public/dataset/AAV/2021-scAAV-CBA-eGFP/1-recall-adapters/) on the exact commands used to generate the recalled BAM files.
+
+Note - customers using `recalladapters` using the bc2000 series adapters with SMRT link versions prior to SL v9 would additionally need to supply `--adapter loop.fasta` where loop.fasta has:
+
+```
+>left_adapter
+CAACAACAACAACGGAGGAGGAGGAAAAG
+```
+
 
 ## 0.1 Fix the `recalladapters` output
 
